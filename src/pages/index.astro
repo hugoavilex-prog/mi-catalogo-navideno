@@ -605,7 +605,7 @@ const badgesEspeciales = [
           class="max-w-full max-h-full object-contain transition-transform duration-75 origin-center select-none"
         />
 
-        <div id="contenedor-btn-accion-modal" class="zoom-control absolute top-3 left-3 z-20">
+        <div id="contenedor-btn-accion-modal" class="zoom-control hidden absolute top-3 left-3 z-20">
           <button
             type="button"
             id="btn-agregar-desde-detalle"
@@ -1231,23 +1231,24 @@ const badgesEspeciales = [
 
     function configurarBotonModalDetalle() {
       if (!btnAgregarDesdeDetalle) return;
+      const contenedorBtnAccion = document.getElementById('contenedor-btn-accion-modal');
       const listaActiva = leerStorageJSON<ListaActivaGuardada>(CLAVE_LISTA_ACTIVA);
 
       if (modoInvitadoActivo) {
+        contenedorBtnAccion?.classList.remove('hidden');
         btnAgregarDesdeDetalle.textContent = '👀 Regalo de la Lista (Solo Consulta)';
         btnAgregarDesdeDetalle.className =
           'bg-slate-700 text-white font-semibold text-xs px-3 py-1.5 rounded-lg shadow-md cursor-default';
         btnAgregarDesdeDetalle.disabled = true;
       } else if (listaActiva?.id_lista && listaActiva?.codigo_acceso) {
+        contenedorBtnAccion?.classList.remove('hidden');
         btnAgregarDesdeDetalle.textContent = agregandoRegalo ? '⏳ Agregando...' : '❤️ Agregar a tu Lista';
         btnAgregarDesdeDetalle.className = agregandoRegalo
           ? 'bg-pink-500 text-white font-semibold text-xs px-3 py-1.5 rounded-lg shadow-md cursor-wait opacity-80 flex items-center gap-1'
           : 'bg-pink-600 hover:bg-pink-700 text-white font-semibold text-xs px-3 py-1.5 rounded-lg shadow-md transition-colors cursor-pointer flex items-center gap-1';
         btnAgregarDesdeDetalle.disabled = agregandoRegalo;
       } else {
-        btnAgregarDesdeDetalle.textContent = '⚠️ Crea o ingresa a una lista primero';
-        btnAgregarDesdeDetalle.className =
-          'bg-gray-500 text-white font-semibold text-xs px-3 py-1.5 rounded-lg shadow-md cursor-not-allowed';
+        contenedorBtnAccion?.classList.add('hidden');
         btnAgregarDesdeDetalle.disabled = true;
       }
     }
