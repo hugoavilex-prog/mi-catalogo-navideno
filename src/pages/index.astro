@@ -217,10 +217,6 @@ try {
     const activos = rawProductos.filter(item => item.estado.toLowerCase() === 'activo');
 
     activos.sort((a, b) => {
-      const catA = a.categoria.toLowerCase();
-      const catB = b.categoria.toLowerCase();
-      if (catA !== catB) return catA.localeCompare(catB);
-
       const getTopWeight = (topStr?: string): number => {
         const t = (topStr || '').toLowerCase().trim();
         if (t === 'top1') return 1;
@@ -228,12 +224,16 @@ try {
         if (t === 'top3') return 3;
         return 99;
       };
-
+      // 1. Primero por prioridad Top (top1 -> top2 -> top3 -> resto)
       const pesoA = getTopWeight(a.top);
       const pesoB = getTopWeight(b.top);
       if (pesoA !== pesoB) return pesoA - pesoB;
-
-      return a.id.localeCompare(b.id);
+      // 2. Luego por categoría alfabéticamente
+      const catA = a.categoria.toLowerCase();
+      const catB = b.categoria.toLowerCase();
+      if (catA !== catB) return catA.localeCompare(catB);
+      // 3. Más recientes primero dentro del mismo nivel
+      return b.id.localeCompare(a.id);
     });
 
     productos = await Promise.all(
